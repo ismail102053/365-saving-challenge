@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11110f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="365 Saving">
+<title>365 Days Saving Challenge</title>
+<style>
+:root{color-scheme:dark;--bg:#10100f;--panel:#1d1c19;--gold:#d8b45f;--muted:#aaa394;--line:#39352c;--green:#b9a05e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f7f4ec;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom)}
+main{max-width:560px;margin:0 auto;padding:22px 0 34px}.hero{padding:8px 2px 18px}.eyebrow{color:var(--gold);font-size:12px;letter-spacing:2px;font-weight:800}.hero h1{font-size:28px;line-height:1.12;margin:8px 0 6px;letter-spacing:.3px}.hero p{color:var(--muted);margin:0;font-size:13px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:var(--panel);border:1px solid #302d26;border-radius:16px;padding:14px}.stat small{display:block;color:var(--muted);font-size:11px;margin-bottom:6px}.stat strong{font-size:clamp(19px,5vw,25px);color:var(--gold);font-variant-numeric:tabular-nums}.stat:nth-child(2) strong,.stat:nth-child(3) strong{color:#f5f1e8}
+.progress-card,.calendar{margin-top:12px;background:var(--panel);border:1px solid #302d26;border-radius:16px;padding:15px}.progress-head{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted);margin-bottom:10px}.track{height:9px;background:#39362f;border-radius:20px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,#a78336,#efd58b);border-radius:20px;transition:width .2s}.section-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.section-head h2{font-size:16px;margin:0}.filters{display:flex;gap:6px;margin:13px 0}.filter{border:1px solid #4a4437;color:#d8d0bd;background:transparent;border-radius:20px;padding:7px 12px;font-size:12px}.filter.active{background:var(--gold);color:#17140d;border-color:var(--gold);font-weight:700}.hint{font-size:12px;color:var(--muted);line-height:1.5;margin:0 0 13px}.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}.day{min-width:0;aspect-ratio:1;border:1px solid #39362f;background:#292824;color:#f4f0e7;border-radius:9px;font-size:13px;font-weight:650;display:flex;align-items:center;justify-content:center;padding:0;position:relative}.day.done{background:var(--gold);border-color:var(--gold);color:#17130a}.day.done:after{content:"✓";font-size:10px;position:absolute;right:3px;top:0px}.footer{margin-top:14px;text-align:center;color:var(--muted);font-size:11px;line-height:1.6}.actions{display:flex;justify-content:center;margin-top:15px}.reset{background:transparent;border:1px solid #4b4437;color:#c8bfae;padding:9px 13px;border-radius:10px;font-size:12px}
+button{touch-action:manipulation}button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(max-width:360px){main{padding-top:14px}.grid{gap:5px}.day{border-radius:7px;font-size:12px}.calendar{padding:11px}.stat{padding:11px}}
+</style>
+</head>
+<body>
+<main>
+ <header class="hero">
+  <div class="eyebrow">YOUR PERSONAL MONEY GOAL</div>
+  <h1>365 DAYS<br><span style="color:var(--gold)">SAVING CHALLENGE</span></h1>
+  <p>ছোট ছোট সঞ্চয়, বড় স্বপ্নের পথে।</p>
+ </header>
+ <section class="stats">
+  <div class="stat"><small>মোট জমা</small><strong id="saved">৳০</strong></div>
+  <div class="stat"><small>বাকি টাকা</small><strong id="remaining">৳৬৬,৭৯৫</strong></div>
+  <div class="stat"><small>সম্পন্ন দিন</small><strong id="completed">০ / ৩৬৫</strong></div>
+  <div class="stat"><small>অগ্রগতি</small><strong id="percent">০%</strong></div>
+ </section>
+ <section class="progress-card">
+  <div class="progress-head"><span>তোমার সঞ্চয়ের অগ্রগতি</span><span id="progressText">0 / 365</span></div>
+  <div class="track"><div class="bar" id="bar"></div></div>
+ </section>
+ <section class="calendar">
+  <div class="section-head"><h2>সেভিংস ক্যালেন্ডার</h2><span style="color:var(--gold);font-size:12px">১–৩৬৫</span></div>
+  <p class="hint">যে নম্বরের সমান টাকা জমা দেবে, সেই ঘরে চাপ দিয়ে টিক দাও। আবার চাপ দিলে টিক উঠে যাবে।</p>
+  <div class="filters">
+   <button class="filter active" data-filter="all">সবগুলো</button>
+   <button class="filter" data-filter="pending">বাকি</button>
+   <button class="filter" data-filter="done">জমা হয়েছে</button>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="footer">১ নম্বর = ৳১ · ২ নম্বর = ৳২ · ... · ৩৬৫ নম্বর = ৳৩৬৫<br>সবগুলো পূরণ হলে মোট সঞ্চয় ৳৬৬,৭৯৫</div>
+  <div class="actions"><button class="reset" id="reset">সব টিক মুছে ফেলুন</button></div>
+ </section>
+ <div class="footer">তোমার অগ্রগতি এই ব্রাউজারেই সেভ থাকবে। ব্রাউজারের ডাটা মুছে ফেললে সেভ করা তথ্যও মুছে যেতে পারে।</div>
+</main>
+<script>
+(() => {
+ const KEY='sojib_365_saving_challenge_v1';
+ let checked=[];
+ let filter='all';
+ try { const parsed=JSON.parse(localStorage.getItem(KEY)||'[]'); if(Array.isArray(parsed)) checked=parsed.filter(n=>Number.isInteger(n)&&n>=1&&n<=365); } catch(e){}
+ const money=n=>'৳'+n.toLocaleString('bn-BD');
+ const grid=document.getElementById('grid');
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(checked));}catch(e){alert('এই ব্রাউজারে সেভ করা যাচ্ছে না। ব্রাউজারের স্টোরেজ অনুমতি পরীক্ষা করো।');}};
+ function render(){
+  const total=checked.reduce((s,n)=>s+n,0),count=checked.length,pct=count/365*100;
+  document.getElementById('saved').textContent=money(total);
+  document.getElementById('remaining').textContent=money(66795-total);
+  document.getElementById('completed').textContent=count.toLocaleString('bn-BD')+' / ৩৬৫';
+  document.getElementById('percent').textContent=pct.toFixed(1).replace('.',',')+'%';
+  document.getElementById('progressText').textContent=count+' / 365';
+  document.getElementById('bar').style.width=pct+'%';
+  grid.innerHTML='';
+  for(let n=1;n<=365;n++){
+   const isDone=checked.includes(n);
+   if(filter==='done'&&!isDone)continue;
+   if(filter==='pending'&&isDone)continue;
+   const b=document.createElement('button');b.className='day'+(isDone?' done':'');
+   b.type='button';b.textContent=isDone?'✓':n;b.setAttribute('aria-label',`দিন ${n}, ${isDone?'জমা হয়েছে':'বাকি'}, ${money(n)}`);
+   b.setAttribute('aria-pressed',String(isDone));
+   b.addEventListener('click',()=>{checked=isDone?checked.filter(x=>x!==n):[...checked,n];save();render();});
+   grid.appendChild(b);
+  }
+ }
+ document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));render();}));
+ document.getElementById('reset').addEventListener('click',()=>{if(confirm('সবগুলো টিক মুছে নতুন করে শুরু করতে চাও?')){checked=[];save();render();}});
+ render();
+})();
+</script>
+<script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {})); }</script>
+</body>
+</html>
