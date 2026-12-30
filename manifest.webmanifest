@@ -1,13 +1,1 @@
-{
-  "name": "365 Days Saving Challenge",
-  "short_name": "365 Saving",
-  "description": "Your personal 365-day money saving challenge.",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "background_color": "#10100f",
-  "theme_color": "#11110f",
-  "icons": [
-    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
-  ]
-}
+{"name":"365 Days Saving Challenge","short_name":"365 Saving","start_url":"./","scope":"./","display":"standalone","background_color":"#0b0b0a","theme_color":"#0b0b0a","icons":[{"src":"icons/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
